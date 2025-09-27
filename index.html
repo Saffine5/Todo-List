@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+    <div class="container">
+        <h1>My TaskMaster</h1>
+            <div class="task-form">
+                <input type="text" class="task-input" id="taskInput"  placeholder="entrer une nouvelle tache">
+                <button class="addTaskBtn"id="addTaskBtn">Ajouter</button>
+            </div>
+
+            <ul class="task-list" id="taskList"></ul>
+    </div>
+
+<script>
+    let tasks = [];
+
+    const taskInput = document.getElementById('taskInput');
+    const addTaskBtn = document.getElementById('addTaskBtn');
+    const taskList = document.getElementById("taskList");
+
+    function addTask() {
+        const taskText = taskInput.value.trim();
+        if (taskText === '') {
+            alert ('veuillez entrer une tache ');
+            return;
+        }
+        
+        const task = {
+            id: Date.now() , 
+            text : taskText,
+            completed :false
+        };
+        tasks.push(task);
+        taskInput.value = '';
+        renderTasks();
+    }
+
+    function renderTasks() {
+        taskList.innerHTML = '' ;
+        tasks.forEach(task => {
+            const li =document.createElement('li');
+            li.className = 'task-item';
+            if (task.completed) {
+                li.classList.add('completed');
+            }
+
+            li.innerHTML = `
+            <input type="checkbox" class = "task-checkbox" ${task.completed ? 'checked' : ''}>
+            <span class="task-text">${task.text}</span>
+            <button class ="delete-btn">X</buton>
+            `;
+
+            taskList.appendChild(li);
+
+            const checkbox = li.querySelector('.task-checkbox');
+            checkbox.addEventListener('click' , () => toggleTask(task.id));
+
+            const deleteBtn = li.querySelector('.delete-btn');
+            deleteBtn.addEventListener('click' , () => deleteTask(task.id));
+
+        });
+    }
+
+    function toggleTask(id) {
+        tasks = task.map(task => {
+            if(task.id === id){
+                return{ ...task, completed : !task.completed};
+            }
+            return task;
+        });
+        renderTasks();
+    }
+
+
+function deleteTask(id) {
+    tasks = tasks.filter(task => task.id !== id);
+    renderTasks();
+}
+
+addTaskBtn.addEventListener('click', addTask);
+taskInput.addEventListener('keypress',(e) => {
+    if (e.key === 'Enter' ) {
+        addTask();
+    }
+});
+renderTasks();
+</script>
+<style>
+* {
+    margin: 0;
+    padding:0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI' , Tahoma, Geneva, Verdana , sans-serif;
+    background-color: #f5f5;
+    color:burlywood;
+    line-height:1.6;
+    padding:20px;
+}
+
+.container {
+    max-width: 600px;
+    margin : 0 auto;
+    background: white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,1);
+}
+
+
+ h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #4361ee;
+        }
+
+        .task-form {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .task-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .add-btn {
+            background-color: #4361ee;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 15px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        .task-list {
+            list-style: none;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .task-checkbox {
+            margin-right: 10px;
+        }
+
+        .task-text {
+            flex: 1;
+        }
+
+        .completed .task-text {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #ff0000;
+            cursor: pointer;
+        }
+
+
+</style>
+
+</body>
+</html>
